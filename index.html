@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aero Music Player</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-animation"></div>
+    
+    <div class="player-container">
+        <!-- Top bar (menu, generic text) -->
+        <div class="top-bar">
+            <i class="fa-solid fa-chevron-down"></i>
+            <span>Now Playing</span>
+            <i class="fa-solid fa-ellipsis"></i>
+        </div>
+
+        <!-- Album Art -->
+        <div class="album-art-container">
+            <img src="https://via.placeholder.com/300" alt="Album Art" id="album-art">
+            <div class="loading-spinner hidden" id="loading-spinner">
+                <i class="fa-solid fa-circle-notch fa-spin"></i>
+            </div>
+        </div>
+
+        <!-- Song Info -->
+        <div class="song-info">
+            <h1 id="track-name">Loading...</h1>
+            <p id="artist-name">Please wait</p>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="time-details">
+                <span id="current-time">0:00</span>
+                <span id="duration">0:30</span>
+            </div>
+            <input type="range" id="progress-bar" min="0" max="100" value="0">
+        </div>
+
+        <!-- Controls -->
+        <div class="controls">
+            <button class="btn btn-secondary" id="prev-btn">
+                <i class="fa-solid fa-backward-step"></i>
+            </button>
+            <button class="btn btn-primary" id="play-btn">
+                <i class="fa-solid fa-play" id="play-icon"></i>
+            </button>
+            <button class="btn btn-secondary" id="next-btn">
+                <i class="fa-solid fa-forward-step"></i>
+            </button>
+        </div>
+        
+        <!-- Playlist toggle button -->
+        <button class="playlist-toggle-btn" id="playlist-toggle-btn">
+            <i class="fa-solid fa-list-ul"></i> Up Next
+        </button>
+    </div>
+
+    <!-- Playlist Sidebar / Modal -->
+    <div class="playlist-container" id="playlist-container">
+        <div class="playlist-header">
+            <h3>Up Next</h3>
+            <button id="close-playlist-btn"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <ul id="playlist" class="playlist">
+            <!-- Playlist items injected via JS -->
+        </ul>
+    </div>
+
+    <audio id="audio-element"></audio>
+    <script src="app.js"></script>
+</body>
+</html>
